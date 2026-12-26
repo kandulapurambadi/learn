@@ -119,6 +119,14 @@ body{background:linear-gradient(140deg,#e4e7eb,#f6f7f8 70%,#e7e9ec)}
 /* Empty slots keep their colored tab, but cannot be clicked. */
 .blank-card{cursor:default;pointer-events:none}
 .blank-card:hover{transform:none}
+/* Keep the six word categories legible on very narrow screens. */
+@media(max-width:380px){
+ .ribbon-tab{flex-basis:48px}
+ .ribbon-copy{padding-left:23px}
+ .ribbon-copy .class-name{font-size:21px}
+ .ribbon-icon{flex-basis:40px;font-size:24px}
+ .ribbon-arrow{padding:0 6px}
+}
 </style>
 </head>
 <body>
@@ -137,63 +145,43 @@ body{background:linear-gradient(140deg,#e4e7eb,#f6f7f8 70%,#e7e9ec)}
       <h1>పునాది అక్షరాస్యత మరియు <span class="accent">సంఖ్యాజ్ఞానం</span></h1>
       <p class="english-title" lang="en">Foundational Literacy and Numeracy (FLN)</p>
     </header>
-    <div class="class-links" aria-label="FLN పాఠాలు">
-<a href="https://kandulapurambadi.github.io/learn/FLN-TELUGU/saralapadalu.html" class="class-link ribbon-card" style="--ribbon:#007d98">
-    <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">01</span></span>
-    <span class="ribbon-copy"><span class="class-name">తెలుగు సరళ పదాలు</span></span>
-    <span class="ribbon-icon" aria-hidden="true">అ</span>
-    <span class="ribbon-arrow" aria-hidden="true">→</span>
-</a>
-<a href="https://kandulapurambadi.github.io/learn/FLN-TELUGU/book-words.html" class="class-link ribbon-card" style="--ribbon:#df5c24">
-    <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">02</span></span>
-    <span class="ribbon-copy"><span class="class-name">పుస్తక పదాలు</span></span>
-    <span class="ribbon-icon" aria-hidden="true">ప</span>
-    <span class="ribbon-arrow" aria-hidden="true">→</span>
-</a>
-<a href="https://kandulapurambadi.github.io/learn/FLN-TELUGU/gunintapadalu.html" class="class-link ribbon-card" style="--ribbon:#5f8b23">
-    <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">03</span></span>
-    <span class="ribbon-copy"><span class="class-name">గుణింతా పదాలు</span></span>
-    <span class="ribbon-icon" aria-hidden="true">కా</span>
-    <span class="ribbon-arrow" aria-hidden="true">→</span>
-</a>
-<a href="https://kandulapurambadi.github.io/learn/FLN-TELUGU/telugu-simple-words.html" class="class-link ribbon-card" style="--ribbon:#a87800">
-    <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">04</span></span>
-    <span class="ribbon-copy"><span class="class-name">కొన్ని తెలుగు పదాలు</span></span>
-    <span class="ribbon-icon" aria-hidden="true">పదం</span>
-    <span class="ribbon-arrow" aria-hidden="true">→</span>
-</a>
-<a href="FLN-TELUGU/telugu-all-words.html" class="class-link ribbon-card" style="--ribbon:#20834c">
-    <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">05</span></span>
-    <span class="ribbon-copy"><span class="class-name">1000 కి పైగా తెలుగు పదాలు</span></span>
-    <span class="ribbon-icon" style="font-size:clamp(16px,2.1vw,24px)" aria-hidden="true">1000+</span>
-    <span class="ribbon-arrow" aria-hidden="true">→</span>
-</a>
-<!-- Future section 06: replace this div with a link when a lesson is ready. -->
-<div class="class-link ribbon-card blank-card" style="--ribbon:#38576a" aria-hidden="true">
-    <span class="ribbon-tab"><span class="ribbon-number">06</span></span>
-    <span class="ribbon-copy"></span>
-</div>
-
-<!-- Future section 07: replace this div with a link when a lesson is ready. -->
-<div class="class-link ribbon-card blank-card" style="--ribbon:#148b91" aria-hidden="true">
-    <span class="ribbon-tab"><span class="ribbon-number">07</span></span>
-    <span class="ribbon-copy"></span>
-</div>
-<!-- Future section 08: replace this div with a link when a lesson is ready. -->
-<div class="class-link ribbon-card blank-card" style="--ribbon:#ca672f" aria-hidden="true">
-    <span class="ribbon-tab"><span class="ribbon-number">08</span></span>
-    <span class="ribbon-copy"></span>
-</div>
-<!-- Future section 09: replace this div with a link when a lesson is ready. -->
-<div class="class-link ribbon-card blank-card" style="--ribbon:#866134" aria-hidden="true">
-    <span class="ribbon-tab"><span class="ribbon-number">09</span></span>
-    <span class="ribbon-copy"></span>
-</div>
-<!-- Future section 10: replace this div with a link when a lesson is ready. -->
-<div class="class-link ribbon-card blank-card" style="--ribbon:#a64491" aria-hidden="true">
-    <span class="ribbon-tab"><span class="ribbon-number">10</span></span>
-    <span class="ribbon-copy"></span>
-</div>
+    <div class="class-links" aria-label="FLN తెలుగు పదాలు">
+      <a href="https://kandulapurambadi.github.io/learn/FLN-TELUGU/saralapadalu.html" class="class-link ribbon-card" style="--ribbon:#007d98">
+        <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">01</span></span>
+        <span class="ribbon-copy"><span class="class-name">సరళ పదాలు</span></span>
+        <span class="ribbon-icon" aria-hidden="true">అ</span>
+        <span class="ribbon-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="https://kandulapurambadi.github.io/learn/FLN-TELUGU/gunintapadalu.html" class="class-link ribbon-card" style="--ribbon:#5f8b23">
+        <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">02</span></span>
+        <span class="ribbon-copy"><span class="class-name">గుణింత పదాలు</span></span>
+        <span class="ribbon-icon" aria-hidden="true">కా</span>
+        <span class="ribbon-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="FLN-TELUGU/ottu-padalu-varnamala.html" class="class-link ribbon-card" style="--ribbon:#df5c24">
+        <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">03</span></span>
+        <span class="ribbon-copy"><span class="class-name">ఒత్తు పదాలు</span></span>
+        <span class="ribbon-icon" aria-hidden="true">క్క</span>
+        <span class="ribbon-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="FLN-TELUGU/class1-book-words.html" class="class-link ribbon-card" style="--ribbon:#a87800">
+        <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">04</span></span>
+        <span class="ribbon-copy"><span class="class-name">1వ తరగతి పుస్తక పదాలు</span></span>
+        <span class="ribbon-icon" aria-hidden="true">1</span>
+        <span class="ribbon-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="FLN-TELUGU/class2-book-words.html" class="class-link ribbon-card" style="--ribbon:#20834c">
+        <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">05</span></span>
+        <span class="ribbon-copy"><span class="class-name">2వ తరగతి పుస్తక పదాలు</span></span>
+        <span class="ribbon-icon" aria-hidden="true">2</span>
+        <span class="ribbon-arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="FLN-TELUGU/telugu-all-words.html" class="class-link ribbon-card" style="--ribbon:#38576a">
+        <span class="ribbon-tab" aria-hidden="true"><span class="ribbon-number">06</span></span>
+        <span class="ribbon-copy"><span class="class-name">ఇతరములు</span></span>
+        <span class="ribbon-icon" aria-hidden="true">పదం</span>
+        <span class="ribbon-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </main>
@@ -205,3 +193,4 @@ body{background:linear-gradient(140deg,#e4e7eb,#f6f7f8 70%,#e7e9ec)}
 </footer>
 </body>
 </html>
+
