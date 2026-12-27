@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Malli and the Echo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#d9f3fa,#f8f5e6);color:#10374b;font:600 16px system-ui,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:4px 6px max(6px,env(safe-area-inset-bottom))}
+header,nav{width:min(100%,530px);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:6px}
+h1{font:bold clamp(15px,4.4vw,23px) Georgia,serif;margin:0;text-align:center}
+a,button,select{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;border-radius:13px;background:white}
+a{display:flex;align-items:center;font-size:14px;text-decoration:none;padding:0 6px;background:transparent}
+output{font-size:14px;white-space:nowrap;padding:5px}
+main{display:grid;place-items:center;container-type:size;touch-action:pan-y pinch-zoom}
+figure{position:relative;width:min(100cqw,56.25cqh);aspect-ratio:9/16;margin:0;container-type:inline-size;border-radius:14px;overflow:hidden;box-shadow:0 4px 18px #18465324;background:#fff9e9}
+img{display:block;width:100%;height:100%;object-fit:contain}
+figcaption{position:absolute;bottom:0;width:100%;height:20%;background:#fff9e9;text-align:center;padding:0 3%;font:bold 4.15cqw/1.22 system-ui;align-content:center}
+span{display:block;color:#125632;margin-top:1.5cqw;font-size:4cqw;line-height:1.4}
+nav{display:grid;grid-template-columns:1fr auto 1fr}
+button,label{display:flex;align-items:center;justify-content:center;gap:4px;min-height:48px;border:1px solid #b6d8d8;border-radius:14px;background:white;font-size:clamp(13px,4vw,16px)}
+label{padding:0 6px 0 10px}
+select{font-size:16px}
+#next{background:#006d77;color:white}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #c45c00}
+#err{position:absolute;top:30%;padding:12px;overflow-wrap:anywhere}
+@media(max-height:500px) and (orientation:landscape){body{grid-template-columns:1fr 44% 1fr;grid-template-rows:100%}header,nav{display:flex;flex-direction:column;gap:12px}nav>*{width:min(95%,150px)}main{height:100%}}
+</style>
+<header><a id="menu" href="index.html" aria-label="Back to menu">← Menu</a><h1>Malli and the Echo</h1><output id="count" aria-live="polite"></output></header>
+<main><figure>
+<img id="pic" alt="" draggable="false">
+<figcaption hidden>On Sundays and holidays, Malli played with his friends in the shade of the trees in the valley.<span lang="te">ఆదివారాల్లో, సెలవు రోజుల్లో మల్లి లోయలో చెట్ల నీడన స్నేహితులతో కలిసి ఆడుకునేవాడు.</span></figcaption>
+<div id="err" role="alert" hidden></div>
+</figure></main>
+<nav aria-label="Story pages"><button id="prev">‹ Back</button><label>Jump to <select id="jump"></select></label><button id="next">Next ›</button></nav>
+<script>
+const $=s=>document.querySelector(s),pic=$('#pic'),jump=$('#jump'),menu=$('#menu'),err=$('#err');
+const source=n=>'assets/malli/image '+n+'.webp';
+const titles=['Malli and his mother live near a valley','Beautiful hills surround the valley','Malli plays with friends','His school is nearby','The Saturday fair','Villagers shop for supplies','Malli buys ice cream','He asks for ten rupees','His mother refuses','Malli speaks angrily','He runs to the valley','He shouts I hate you','The valley echoes his words','Malli runs home afraid','He tells Amma about the boy','His mother asks what he said','She suggests calling out I love you','Malli calls out I love you','He hears the loving echo','Malli hugs Amma and says I love you'];
+const total=titles.length;
+for(let i=1;i<=total;i++)jump.add(new Option(i,i));
+if(document.referrer){
+ const r=new URL(document.referrer);
+ if(r.origin===location.origin && r.pathname!==location.pathname){
+  menu.href=r.href;
+  menu.onclick=e=>{if(history.length>1&&!e.ctrlKey&&!e.metaKey){e.preventDefault();history.back()}};
+ }
+}
+let page=1;
+function show(n){
+ page=Math.min(total,Math.max(1,n));
+ jump.value=page;
+ $('#count').textContent=page+' / '+total;
+ $('#prev').disabled=page===1;
+ $('#next').disabled=page===total;
+ $('figcaption').hidden=page!==3;
+ err.hidden=true;
+ pic.alt=titles[page-1];
+ pic.src=source(page);
+ if(page<total)new Image().src=source(page+1);
+}
+pic.onerror=()=>{err.textContent='Could not load picture '+page+'. Check the assets/malli folder.';err.hidden=false};
+$('#prev').onclick=()=>show(page-1);
+$('#next').onclick=()=>show(page+1);
+jump.onchange=()=>{show(+jump.value);jump.blur()};
+document.addEventListener('keydown',e=>{
+ if(e.target===jump||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowRight')show(page+1);
+ if(e.key==='ArrowLeft')show(page-1);
+});
+let start;
+const area=$('main');
+area.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;
+area.ontouchcancel=()=>start=null;
+area.ontouchend=e=>{
+ if(!start)return;
+ const t=e.changedTouches[0],dx=t.clientX-start.clientX;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*1.5)show(page-Math.sign(dx));
+ start=null;
+};
+show(1);
+</script>
+</html>
