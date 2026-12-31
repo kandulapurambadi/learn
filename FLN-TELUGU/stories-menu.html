@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="te"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>కథల ప్రపంచం | కందులాపురం బడి</title><link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;600;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;background:#eef8fa;color:#173b45;font-family:'Anek Telugu',sans-serif}header,footer{text-align:center;background:linear-gradient(135deg,#004b55,#006d77,#149ba5);color:white;padding:20px}h1,h2,p{margin:5px}nav{text-align:center;background:#004b55;padding:10px}button,nav a{font:inherit;cursor:pointer;border:1px solid #006d77;border-radius:8px;padding:7px 12px;background:white;color:#006d77;text-decoration:none}button.active{background:#006d77;color:white}button:disabled{opacity:.4}section{text-align:center;padding:20px;background:#d7f5f2}main{max-width:850px;margin:auto;padding:12px}input{width:100%;font:inherit;padding:12px;border:1px solid #006d77;border-radius:10px}.filters,.pages,.jump{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0;align-items:center}#count{text-align:center}.heading{background:#006d77;color:white;text-align:center;padding:12px;border-radius:10px 10px 0 0;font-size:22px}.story{display:grid;grid-template-columns:35px 1fr 70px;align-items:center;gap:8px;padding:12px;background:white;border-bottom:1px solid #c9e2e5;text-decoration:none;color:inherit}.story:nth-child(even){background:#f4fafb}.story:hover{background:#d8f3f1}.te{color:#006d77}.read{background:#006d77;color:white;border-radius:6px;text-align:center;padding:5px;font-size:13px}select{font:inherit;padding:6px} @media(max-width:550px){h1{font-size:26px}.story{grid-template-columns:28px 1fr 62px;padding:9px 5px}button{padding:6px 9px}}</style></head><body><header><h1>కందులాపురం బడి</h1><p>చదువుదాం – ఎదుగుదాం</p></header><nav><a href="index.html">⌂ Home</a> <button onclick="history.back()">← Back</button></nav><section><h2>📚 కథల ప్రపంచం</h2><p>Read, Imagine and Enjoy!</p><p>కథలు చదువుదాం – ఆనందిద్దాం!</p></section><main><input id="search" type="search" placeholder="Search stories / కథలను వెతకండి"><div class="filters" id="filters"></div><p id="count" aria-live="polite"></p><div class="heading" id="heading">విషయ సూచిక | Story Index</div><div id="list"></div><div class="pages" id="pages"></div><div class="jump"><label for="jump">Jump to Page / పేజీ:</label><select id="jump"></select></div></main><footer>కందులాపురం బడి<br>కథలు చదువుదాం – ఆనందిద్దాం!</footer><script>
+const raw=`The Thirsty Crow|దాహం వేసిన కాకి|Animal|🐦
+The Lion and the Mouse|సింహం – ఎలుక|Animal|🦁
+The Hare and the Tortoise|కుందేలు – తాబేలు|Animal|🐢
+The Fox and the Grapes|నక్క – ద్రాక్షపండ్లు|Animal|🍇
+The Honest Woodcutter|నిజాయతీ గల కట్టెలవాడు|Moral|🪓
+The Boy Who Cried Wolf|అబద్ధం చెప్పిన బాలుడు|Moral|🐺
+The Ant and the Grasshopper|చీమ – మిడత|Animal|🐜
+The Golden Egg|బంగారు గుడ్డు|Moral|🥚
+The Clever Rabbit|తెలివైన కుందేలు|Animal|🐇
+The Monkey and the Crocodile|కోతి – మొసలి|Animal|🐊
+The Cap Seller and the Monkeys|టోపీల వ్యాపారి – కోతులు|Fun|🧢
+The Two Friends and the Bear|ఇద్దరు స్నేహితులు – ఎలుగుబంటి|Moral|🐻
+The Bundle of Sticks|కట్టెల కట్ట|Moral|🪵
+The Greedy Dog|అత్యాశ గల కుక్క|Animal|🐕
+The Fox and the Crane|నక్క – కొంగ|Animal|🦊
+The Dove and the Ant|పావురం – చీమ|Animal|🕊️
+The Clever Farmer|తెలివైన రైతు|Folk|👨‍🌾
+The Magic Pot|మాయల కుండ|Folk|🏺
+The King and the Farmer|రాజు – రైతు|Folk|👑
+The Talking Tree|మాట్లాడే చెట్టు|Fun|🌳
+Tenali Rama and the Thieves|తెనాలి రామకృష్ణుడు – దొంగలు|Folk|💰
+Tenali Rama and the Cat|తెనాలి రామకృష్ణుడు – పిల్లి|Folk|🐈
+Akbar and Birbal|అక్బర్ – బీర్బల్|Folk|👑
+Birbal's Wisdom|బీర్బల్ తెలివితేటలు|Folk|💡
+The Blue Jackal|నీలిరంగు నక్క|Animal|🦊
+The Foolish Lion|మూర్ఖపు సింహం|Animal|🦁
+The Elephant and the Tailor|ఏనుగు – దర్జీ|Animal|🐘
+The Wise Owl|తెలివైన గుడ్లగూబ|Animal|🦉
+The Little Red Hen|చిన్న ఎర్ర కోడి|Animal|🐔
+The Ugly Duckling|అందవిహీనమైన బాతుపిల్ల|Inspiring|🦆
+The Brave Little Girl|ధైర్యవంతురాలైన బాలిక|Inspiring|👧
+The Helping Hands|సహాయం చేసే చేతులు|Moral|🤝
+The Power of Kindness|దయ గొప్పతనం|Moral|❤️
+The Value of Time|సమయం విలువ|Moral|⏰
+The Magic Pencil|మాయల పెన్సిల్|Fun|✏️
+The Lost School Bag|తప్పిపోయిన బడి సంచి|Fun|🎒
+The Little Seed|చిన్న విత్తనం|Inspiring|🌱
+The Friendly Robot|స్నేహపూర్వక రోబో|Fun|🤖
+A Visit to the Moon|చందమామపై ప్రయాణం|Fun|🌙
+The Rainbow Village|ఇంద్రధనుస్సు గ్రామం|Fun|🌈
+Malli and an Echo|మల్లి – ప్రతిధ్వని|Fun|🏞️
+Raju's Hotel|రాజు హోటల్|Moral|🍲
+The Little Scientist|చిన్న శాస్త్రవేత్త|Inspiring|🔬
+The Girl Who Loved Books|పుస్తకాలను ప్రేమించిన బాలిక|Inspiring|📖
+The Dream of a Village Boy|పల్లెటూరి బాలుడి కల|Inspiring|🌟
+Save Every Drop|ప్రతి నీటి బొట్టునూ కాపాడుదాం|Moral|💧
+The Green Village|పచ్చని గ్రామం|Inspiring|🌿
+The Little Gardener|చిన్న తోటమాలి|Inspiring|🌻
+The Gift of Friendship|స్నేహం అనే బహుమతి|Moral|🎁
+The Wonderful School|అద్భుతమైన పాఠశాల|Inspiring|🏫`;
+const stories=raw.split('\n').map((r,i)=>({data:r.split('|'),n:String(i+1).padStart(2,'0')}));const $=id=>document.getElementById(id);let page=1,cat='All';const cats={All:'అన్ని కథలు',Moral:'నీతి కథలు',Animal:'జంతువుల కథలు',Folk:'జానపద కథలు',Inspiring:'స్ఫూర్తిదాయక కథలు',Fun:'సరదా కథలు'};function button(parent,label,fn,active=false,disabled=false){const b=document.createElement('button');b.textContent=label;b.onclick=fn;b.disabled=disabled;b.classList.toggle('active',active);parent.append(b)}function go(n){page=n;render();$('heading').scrollIntoView({behavior:'smooth'})}function render(){const q=$('search').value.trim().toLowerCase();const items=stories.filter(({data:[en,te,c]})=>(cat==='All'||cat===c)&&(en.toLowerCase().includes(q)||te.includes(q)));const total=Math.ceil(items.length/10);page=Math.max(1,Math.min(page,total));const start=(page-1)*10;$('count').textContent=items.length?`Showing ${start+1}–${Math.min(start+10,items.length)} of ${items.length} stories | Page ${page} of ${total}`:'No stories found / కథలు కనుగొనబడలేదు';$('list').innerHTML=items.slice(start,start+10).map(({data:[en,te,c,icon],n})=>`<a class="story" href="STORIES/story-${n}.html"><b class="te">${n}</b><div><b>${icon} ${en}</b><div class="te">${te}</div></div><span class="read">చదవండి →</span></a>`).join('');$('filters').replaceChildren();Object.entries(cats).forEach(([c,label])=>button($('filters'),label,()=>{cat=c;page=1;render()},cat===c));$('pages').replaceChildren();$('jump').replaceChildren();$('jump').disabled=!total;if(!total)return;button($('pages'),'← Prev',()=>go(page-1),false,page===1);for(let i=1;i<=total;i++){button($('pages'),i,()=>go(i),page===i);$('jump').add(new Option('Page '+i,i))}button($('pages'),'Next →',()=>go(page+1),false,page===total);$('jump').value=page} $('search').oninput=()=>{page=1;render()};$('jump').onchange=e=>go(Number(e.target.value));render();</script></body></html>
