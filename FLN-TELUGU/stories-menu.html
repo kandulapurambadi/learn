@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="te"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#142e6e"><title>కథల ప్రపంచం | కందులాపురం బడి</title><link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+/* Same embedded Anek Telugu font and colours as the homepage. */
+
+:root{--navy:#142e6e;--blue:#0767b6;--teal:#006d77;--yellow:#ffd341;--coral:#e94362;--ink:#173153;--muted:#52657d;--cream:#fffdf4;--sky:#eef8ff;--line:#dce9f2;--shadow:0 16px 45px #173d6712}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:var(--ink);background:linear-gradient(120deg,#fffdf5 0%,#fffdf5 47%,#edf7ff 100%);font-family:"Anek Telugu","Noto Sans Telugu","Segoe UI",Arial,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #e39600;outline-offset:4px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.site-header{background:white;border-bottom:1px solid var(--line);flex:0 0 auto;font-family:"Segoe UI",Arial,sans-serif}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{display:grid;place-items:center;background:var(--navy);color:#fff;border-radius:15px;width:49px;height:49px;flex:0 0 49px;font-family:"Anek Telugu",sans-serif;font-size:29px;font-weight:700;box-shadow:inset 0 -5px 0 var(--yellow)}
+.brand-name{font-family:"Anek Telugu","Noto Sans Telugu",sans-serif;font-size:25px;font-weight:800;color:var(--navy);line-height:1.2}
+.brand-sub{font-size:11px;letter-spacing:.07em;font-weight:700;color:var(--muted);text-transform:uppercase}
+nav{display:flex;align-items:center;gap:14px;font-weight:650;font-size:14px}
+nav a{padding:8px 11px;white-space:nowrap;transition:color .15s}
+nav a:hover{color:var(--blue)}
+nav a.current-tab{background:var(--navy);color:#fff;border-radius:9px;padding:8px 15px}
+nav a.current-tab:hover{background:var(--blue);color:white}
+main{flex:1;display:flex;align-items:center;padding:clamp(20px,4vh,42px) 0}
+.content{width:min(1010px,calc(100% - 40px));margin:0 auto}
+.intro{text-align:center;margin-bottom:clamp(18px,3vh,28px)}
+h1,h2,p{margin:0}
+h1{font-family:"Anek Telugu",sans-serif;font-size:clamp(37px,5.3vw,63px);font-weight:800;color:var(--navy);line-height:1.15}
+h1 .accent{color:var(--blue)}
+.english-title{font-weight:750;font-size:clamp(16px,2vw,23px);color:var(--coral);line-height:1.2;margin-top:2px}
+.intro p:not(.english-title){font-size:clamp(17px,2.1vw,22px);color:var(--muted);margin-top:10px}
+.class-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
+.class-link{position:relative;display:flex;align-items:center;gap:20px;min-height:clamp(105px,16vh,142px);padding:clamp(16px,2.5vw,27px);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:17px;box-shadow:0 6px 24px #173d670a;background:var(--card);overflow:hidden;transition:transform .17s,box-shadow .17s}
+.class-link:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.class-link:active{transform:translateY(0)}
+.fln{--accent:var(--blue);--card:#f3faff;--icon:#dcefff}
+.class5{--accent:#e1a900;--card:#fff9df;--icon:#ffed9e}
+.class4{--accent:var(--teal);--card:#eef9f4;--icon:#d4f0e2}
+.class3{--accent:var(--coral);--card:#fff2f5;--icon:#ffdfeb}
+.class-icon{display:grid;place-items:center;width:64px;height:64px;flex:0 0 64px;border-radius:16px;background:var(--icon);font-size:34px;line-height:1}
+.class-text{min-width:0;flex:1}
+.class-name{font-size:clamp(26px,3.4vw,42px);font-weight:800;color:var(--navy);line-height:1.2;white-space:normal}
+.class-english{font-family:"Anek Telugu","Segoe UI",Arial,sans-serif;font-size:clamp(14px,1.6vw,19px);font-weight:500;color:var(--muted);line-height:1.25;margin-top:3px}
+.arrow{font-family:"Segoe UI",Arial,sans-serif;font-size:28px;color:var(--accent);font-weight:800;flex:0 0 auto}
+.features-section{margin-top:clamp(18px,3vh,30px);display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px 17px;color:var(--muted)}
+.features-section h2{font-size:17px;color:var(--navy);font-weight:700}
+.features-grid{display:flex;gap:8px 14px;justify-content:center;flex-wrap:wrap}
+.feature-item{font-size:15px;white-space:nowrap}
+.feature-item span{color:var(--teal);font-weight:800;margin-right:4px}
+footer{background:#102555;color:#dbe8fb;padding:13px 0;flex:0 0 auto}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap;font-size:12px;line-height:1.3}
+.footer-inner strong{font-weight:600;color:white}
+.footer-copy{text-align:right}
+@media(max-width:640px){
+ .wrap,.content{width:calc(100% - 28px)}
+ .header-inner{gap:8px;padding:10px 0}
+ .brand{gap:7px}.brand-mark{width:33px;height:33px;flex-basis:33px;font-size:21px;border-radius:9px}
+ .brand-name{font-size:clamp(16px,4.1vw,21px)}.brand-sub{font-size:9px;letter-spacing:.01em}
+ nav{gap:3px;font-size:12px}nav a{padding:7px}nav a.current-tab{padding:7px 9px}
+ main{padding:23px 0}
+ h1{font-size:clamp(35px,9vw,48px)}
+ .intro{margin-bottom:18px}.intro p{margin-top:8px}
+ .class-links{gap:10px}
+ .class-link{flex-direction:column;align-items:center;text-align:center;gap:8px;justify-content:center;min-height:150px;border-left:1px solid var(--line);border-top:5px solid var(--accent);padding:12px 8px}
+ .class-icon{width:48px;height:48px;flex-basis:48px;font-size:25px;border-radius:12px}
+ .class-name{font-size:clamp(23px,6.4vw,30px)}.class-english{font-size:13px}
+ .arrow{display:none}.class-text{flex:0 0 auto}
+ .features-section{margin-top:20px;gap:6px 12px;flex-direction:column}.feature-item{font-size:13px}
+ footer{padding:10px 0}.footer-inner{font-size:11px;text-align:center;justify-content:center;gap:3px}.footer-copy{text-align:center}
+}
+@media(max-width:360px){.brand-mark{display:none}.brand-name{font-size:17px}nav a{padding:6px}.class-link{min-height:137px}.class-english{font-size:12px}}
+@media(max-height:650px) and (min-width:641px){
+ .header-inner{padding:10px 0}main{padding:14px 0}
+ .intro{margin-bottom:14px}h1{font-size:clamp(34px,4.5vw,48px)}
+ .class-link{min-height:90px;padding:15px 20px}
+ .class-icon{width:54px;height:54px;flex-basis:54px;font-size:27px}
+ .class-name{font-size:32px}.features-section{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Image-based Learning menu: the four links occupy the former illustration area. */
+.menu-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,68px);align-items:center;width:min(1120px,calc(100% - 40px))}
+.menu-copy .intro{text-align:left;margin:0}
+.menu-copy h1{font-size:clamp(43px,6vw,78px)}
+.menu-copy .english-title{font-size:clamp(19px,2.5vw,28px)}
+.menu-copy .intro p:not(.english-title){font-size:clamp(19px,2.4vw,25px)}
+.menu-copy .features-section{justify-content:flex-start;align-items:flex-start;flex-direction:column;margin-top:24px;gap:8px}
+.menu-copy .features-grid{justify-content:flex-start;flex-direction:column;gap:6px}
+.menu-scene{position:relative;aspect-ratio:4/5;width:min(100%,510px,61vh);justify-self:center;overflow:hidden;border:6px solid white;border-radius:24px 60px 26px 26px;box-shadow:var(--shadow),7px 8px 0 var(--yellow);isolation:isolate}
+.scene-photo{display:block;width:100%;height:100%;object-fit:cover}
+.menu-scene .class-links{position:absolute;inset:4.5% 5% auto;height:33%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(7px,1.2vw,12px);z-index:1}
+.menu-scene .class-link{min-height:0;height:100%;display:grid;place-items:center;text-align:center;gap:0;padding:clamp(4px,.8vw,10px);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:13px;background:var(--card);box-shadow:0 4px 12px #18377721;overflow:hidden}
+.menu-scene .class-text{width:100%}
+.menu-scene .class-name{font-size:clamp(20px,2.7vw,32px);line-height:1.05;white-space:nowrap}
+.menu-scene .class-english{font-size:clamp(11px,1.15vw,15px);line-height:1.1;margin-top:3px}
+.menu-scene .class-link:hover{transform:translateY(-2px);box-shadow:0 6px 18px #18377733}
+@media(min-width:641px) and (max-height:580px){.menu-scene{width:min(100%,500px,61vh)}.menu-scene .class-name{font-size:clamp(17px,3.6vh,25px)}.menu-scene .class-english{font-size:11px}.menu-copy .intro h1{font-size:43px}.menu-copy .features-section{margin-top:12px}}
+@media(max-width:640px){
+ main{padding:17px 0 22px}
+ .menu-hero{display:grid;grid-template-columns:1fr;width:calc(100% - 28px);gap:18px}
+ .menu-copy .intro{text-align:center}
+ .menu-copy h1{font-size:clamp(33px,9vw,45px)}
+ .menu-copy .english-title{font-size:16px}
+ .menu-copy .intro p:not(.english-title){font-size:17px;margin-top:3px}
+ .menu-copy .features-section{display:none}
+ .menu-scene{width:min(100%,400px);border-width:4px;border-radius:18px 35px 18px 18px;box-shadow:var(--shadow),4px 5px 0 var(--yellow)}
+ .menu-scene .class-name{font-size:clamp(19px,5.6vw,27px)}
+ .menu-scene .class-english{font-size:clamp(10px,3vw,13px)}
+ .menu-scene .class-links{gap:7px}
+}
+
+
+/* Subject links fill the blank navy panel; no text is baked into the photo. */
+.fln-scene .class-links{inset:35% 45% auto 5%;height:50%;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,16px)}
+.fln-scene .class-link{border:1px solid #ffffff45;border-left:5px solid var(--accent);border-top:0;border-radius:12px;box-shadow:0 6px 16px #0003;padding:4px 7px}
+.fln-scene .class-name{font-size:clamp(24px,3.3vw,40px);line-height:1.12}
+.fln-scene .class-english{font-size:clamp(11px,1.5vw,17px);font-weight:700;letter-spacing:.025em}
+.menu-copy .intro .fln-telugu{font-weight:700;color:var(--navy);margin-top:12px}
+@media(max-width:640px){
+ .fln-scene .class-links{inset:35% 45% auto 5%;height:50%;gap:8px}
+ .fln-scene .class-name{font-size:clamp(21px,6vw,30px)}
+ .fln-scene .class-english{font-size:clamp(10px,3vw,13px)}
+ .menu-copy .intro .fln-telugu{font-size:17px;margin-top:6px}
+}
+@media(min-width:641px) and (max-height:580px){
+ .fln-scene .class-name{font-size:clamp(20px,4.5vh,29px)}
+ .fln-scene .class-english{font-size:11px}
+}
+
+
+.story-content{max-width:650px}.story-content .intro{margin-bottom:16px}.story-content h1{font-size:clamp(32px,5vw,48px)}
+#counter{text-align:center;color:var(--muted);margin:8px 0;font-weight:600}
+#stories{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:white;box-shadow:var(--shadow)}
+#stories a{display:block;padding:8px 20px;border-bottom:1px solid var(--line);border-left:5px solid var(--blue);background:#f3faff;color:var(--navy);font-size:20px;font-weight:700;line-height:1.3}
+#stories a:nth-child(even){background:#fff9df;border-left-color:#e1a900}#stories a:hover{background:#dcefff}#stories a[hidden]{display:none}
+.pagination{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0 8px}button{font:inherit;font-weight:650;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;color:var(--navy);padding:7px 12px}button[aria-current=page]{background:var(--navy);color:white}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:3px solid #e39600;outline-offset:2px}.back-row{text-align:center;margin-top:10px}.back-row button{background:var(--navy);color:white}
+@media(max-width:640px){#stories a{padding:7px 16px;font-size:18px}.pagination button{padding:6px 9px}}
+</style></head><body><header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="index.html" aria-label="Kandulapuram Badi home">
+   <span class="brand-mark" aria-hidden="true">బ</span>
+   <div><div class="brand-name">కందులాపురం బడి</div><div class="brand-sub" lang="en">Kandulapuram Badi</div></div>
+  </a>
+  <nav aria-label="Main navigation"><a href="index.html" lang="en">Home</a><a href="mainmenu.html" class="current-tab" aria-current="true" lang="en">Learning</a></nav>
+ </div>
+</header><main><div class="content story-content"><div class="intro"><h1>కథల <span class="accent">ప్రపంచం</span></h1><p class="english-title">Story Index</p></div><p id="counter" aria-live="polite"></p><!-- Replace each href with your story link. --><div id="stories">
+    <a href="STORIES/story-01.html">1</a>
+    <a href="STORIES/story-02.html">2</a>
+    <a href="STORIES/story-03.html">3</a>
+    <a href="STORIES/story-04.html">4</a>
+    <a href="STORIES/story-05.html">5</a>
+    <a href="STORIES/story-06.html">6</a>
+    <a href="STORIES/story-07.html">7</a>
+    <a href="STORIES/story-08.html">8</a>
+    <a href="STORIES/story-09.html">9</a>
+    <a href="STORIES/story-10.html">10</a>
+    <a href="STORIES/story-11.html">11</a>
+    <a href="STORIES/story-12.html">12</a>
+    <a href="STORIES/story-13.html">13</a>
+    <a href="STORIES/story-14.html">14</a>
+    <a href="STORIES/story-15.html">15</a>
+    <a href="STORIES/story-16.html">16</a>
+    <a href="STORIES/story-17.html">17</a>
+    <a href="STORIES/story-18.html">18</a>
+    <a href="STORIES/story-19.html">19</a>
+    <a href="STORIES/story-20.html">20</a>
+    <a href="STORIES/story-21.html">21</a>
+    <a href="STORIES/story-22.html">22</a>
+    <a href="STORIES/story-23.html">23</a>
+    <a href="STORIES/story-24.html">24</a>
+    <a href="STORIES/story-25.html">25</a>
+    <a href="STORIES/story-26.html">26</a>
+    <a href="STORIES/story-27.html">27</a>
+    <a href="STORIES/story-28.html">28</a>
+    <a href="STORIES/story-29.html">29</a>
+    <a href="STORIES/story-30.html">30</a>
+    <a href="STORIES/story-31.html">31</a>
+    <a href="STORIES/story-32.html">32</a>
+    <a href="STORIES/story-33.html">33</a>
+    <a href="STORIES/story-34.html">34</a>
+    <a href="STORIES/story-35.html">35</a>
+    <a href="STORIES/story-36.html">36</a>
+    <a href="STORIES/story-37.html">37</a>
+    <a href="STORIES/story-38.html">38</a>
+    <a href="STORIES/story-39.html">39</a>
+    <a href="STORIES/story-40.html">40</a>
+    <a href="STORIES/story-41.html">41</a>
+    <a href="STORIES/story-42.html">42</a>
+    <a href="STORIES/story-43.html">43</a>
+    <a href="STORIES/story-44.html">44</a>
+    <a href="STORIES/story-45.html">45</a>
+    <a href="STORIES/story-46.html">46</a>
+    <a href="STORIES/story-47.html">47</a>
+    <a href="STORIES/story-48.html">48</a>
+    <a href="STORIES/story-49.html">49</a>
+    <a href="STORIES/story-50.html">50</a>
+</div><div class="pagination" id="pagination"></div><div class="back-row"><button onclick="if(history.length>1)history.back();else location.href='mainmenu.html'">← Back</button></div></div></main><footer>
+ <div class="wrap footer-inner">
+  <div><strong>కందులాపురం బడి – విద్యా ప్రగతికి నిరంతరం కృషి చేస్తున్నాము</strong><br><span lang="en">Kandulapuram Badi – Striving Continuously for Educational Progress</span></div>
+  <div class="footer-copy">© <span id="year">2026</span> కందులాపురం బడి<br>అన్ని హక్కులు ప్రత్యేకించబడినవి</div>
+ </div>
+</footer><script>
+const links=[...document.querySelectorAll('#stories a')];
+const size=10,total=Math.ceil(links.length/size);
+let page=1;
+function show(n){page=Math.max(1,Math.min(total,n));links.forEach((a,i)=>a.hidden=i<(page-1)*size||i>=page*size);document.getElementById('counter').textContent=`Page ${page} of ${total}`;const nav=document.getElementById('pagination');nav.replaceChildren();function add(label,target,disabled=false,active=false){const b=document.createElement('button');b.textContent=label;b.disabled=disabled;if(active)b.setAttribute('aria-current','page');b.onclick=()=>show(target);nav.append(b)}add('← Prev',page-1,page===1);for(let i=1;i<=total;i++)add(i,i,false,i===page);add('Next →',page+1,page===total)}show(1);
+document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>
