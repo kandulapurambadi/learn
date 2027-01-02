@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142e6e">
+
+<title>Learning Reels | కందులాపురం బడి</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --navy: #142e6e;
+    --blue: #0767b6;
+    --teal: #006d77;
+    --yellow: #ffd341;
+    --coral: #e94362;
+    --ink: #173153;
+    --muted: #52657d;
+    --line: #dce9f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Anek Telugu', sans-serif;
+    background: linear-gradient(135deg, #fffdf5, #edf7ff);
+    color: var(--ink);
+}
+
+header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: white;
+    text-align: center;
+    padding: 20px 12px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 4px 0 0;
+    font-size: 16px;
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+    padding: 15px;
+}
+
+.heading {
+    text-align: center;
+    margin: 12px 0;
+}
+
+.heading h2 {
+    color: var(--navy);
+    font-size: 26px;
+    margin: 0;
+}
+
+.heading p {
+    color: var(--teal);
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+button, select {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 15px;
+}
+
+button {
+    border: none;
+    color: white;
+    background: var(--blue);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: var(--navy);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.back-btn {
+    background: var(--teal);
+}
+
+select {
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--navy);
+    max-width: 55%;
+}
+
+.counter {
+    background: var(--yellow);
+    color: var(--navy);
+    padding: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.video-box {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px #142e6e18;
+}
+
+iframe {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: none;
+    border-radius: 10px;
+}
+
+.placeholder {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background: #edf7ff;
+    border-radius: 10px;
+}
+
+.placeholder .symbol {
+    font-size: 65px;
+}
+
+.placeholder h3 {
+    color: var(--navy);
+    margin: 10px 0;
+}
+
+.placeholder p {
+    color: var(--muted);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.navigation button {
+    flex: 1;
+    padding: 12px;
+}
+
+#next {
+    background: var(--teal);
+}
+
+.video-title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+    margin: 12px 0;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: var(--line);
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--teal);
+    transition: width 0.3s;
+}
+
+.notice {
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px;
+}
+
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .container {
+        padding: 10px;
+    }
+
+    iframe {
+        height: 620px;
+    }
+
+    button, select {
+        font-size: 14px;
+    }
+
+    .heading h2 {
+        font-size: 23px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>కందులాపురం బడి</h1>
+    <p>Learn • Watch • Enjoy</p>
+</header>
+
+<main class="container">
+
+    <div class="heading">
+        <h2>Learning Reels</h2>
+        <p>విజ్ఞానాత్మక వీడియోలు</p>
+    </div>
+
+    <div class="toolbar">
+
+        <button class="back-btn" onclick="history.back()">
+            ← Back / వెనుకకు
+        </button>
+
+        <select id="jump" aria-label="Select video"
+                onchange="jumpToVideo(this.value)">
+        </select>
+
+    </div>
+
+    <div class="counter" id="counter"></div>
+
+    <div class="progress-track">
+        <div class="progress-bar" id="progress"></div>
+    </div>
+
+    <div class="video-title" id="videoTitle"></div>
+
+    <div class="video-box">
+
+        <div class="placeholder" id="placeholder">
+            <div class="symbol">🎬</div>
+            <h3>Video Coming Soon</h3>
+            <p>త్వరలో వీడియో అందుబాటులోకి వస్తుంది.</p>
+        </div>
+
+        <iframe
+            id="reelFrame"
+            title="Educational Instagram Reel"
+            allow="autoplay; encrypted-media; fullscreen"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin"
+            hidden>
+        </iframe>
+
+    </div>
+    <a id="externalLink" target="_blank" rel="noopener noreferrer" hidden style="display:block;text-align:center;margin:12px 0;color:#006d77;font-weight:600">Watch on Instagram ↗</a>
+
+    <div class="navigation">
+
+        <button id="prev" onclick="changeVideo(-1)">
+            ← Previous
+        </button>
+
+        <button id="next" onclick="changeVideo(1)">
+            Next →
+        </button>
+
+    </div>
+
+    <div class="notice">
+        Watch • Learn • Improve<br>
+        చూద్దాం • నేర్చుకుందాం • ఎదుగుదాం
+    </div>
+
+</main>
+
+<footer>
+    కందులాపురం బడి © 2027
+</footer>
+
+<script>
+
+/* ==========================================
+   ADD INSTAGRAM REEL LINKS BELOW
+   ========================================== */
+
+const reels = [
+
+    {title: "Video 1", url:"https://www.instagram.com/reel/Dgug75DPggr/"},
+    {title: "Video 2", url:"https://www.instagram.com/reel/DghegpeveD5/"},
+    {title: "Video 3", url:"https://www.instagram.com/reel/Dhp2EnxvyVW/"},
+    {title: "Video 4", url: "https://www.instagram.com/reel/DhaXMF_P2Ae/"},
+    {title: "Video 5", url: "https://www.instagram.com/reel/DhpDS7QPbGK/"},
+    {title: "Video 6", url: "https://www.instagram.com/reel/DhfqmblPnAG/"},
+    {title: "Video 7", url: "https://www.instagram.com/reel/Dhp2EnxvyVW/"},
+    {title: "Video 8", url:"https://www.instagram.com/reel/DhnRHiRPACL/"},
+    {title: "Video 9", url: "https://www.instagram.com/reel/DhklXWQvUgd/"},
+    {title: "Video 10", url: "https://www.instagram.com/reel/Dhc9SEMvdoy/"},
+
+    {title: "Video 11", url: "https://www.instagram.com/reel/DhiCNl2P7xb/"},
+    {title: "Video 12", url: ""},
+    {title: "Video 13", url: ""},
+    {title: "Video 14", url: ""},
+    {title: "Video 15", url: ""},
+    {title: "Video 16", url: ""},
+    {title: "Video 17", url: ""},
+    {title: "Video 18", url: ""},
+    {title: "Video 19", url: ""},
+    {title: "Video 20", url: ""},
+
+    {title: "Video 21", url: ""},
+    {title: "Video 22", url: ""},
+    {title: "Video 23", url: ""},
+    {title: "Video 24", url: ""},
+    {title: "Video 25", url: ""},
+    {title: "Video 26", url: ""},
+    {title: "Video 27", url: ""},
+    {title: "Video 28", url: ""},
+    {title: "Video 29", url: ""},
+    {title: "Video 30", url: ""},
+
+    {title: "Video 31", url: ""},
+    {title: "Video 32", url: ""},
+    {title: "Video 33", url: ""},
+    {title: "Video 34", url: ""},
+    {title: "Video 35", url: ""},
+    {title: "Video 36", url: ""},
+    {title: "Video 37", url: ""},
+    {title: "Video 38", url: ""},
+    {title: "Video 39", url: ""},
+    {title: "Video 40", url: ""},
+
+    {title: "Video 41", url: ""},
+    {title: "Video 42", url: ""},
+    {title: "Video 43", url: ""},
+    {title: "Video 44", url: ""},
+    {title: "Video 45", url: ""},
+    {title: "Video 46", url: ""},
+    {title: "Video 47", url: ""},
+    {title: "Video 48", url: ""},
+    {title: "Video 49", url: ""},
+    {title: "Video 50", url: ""}
+
+];
+
+/* ==========================================
+   VIDEO PLAYER FUNCTIONS
+   ========================================== */
+
+let current = 0;
+
+const frame = document.getElementById("reelFrame");
+const placeholder = document.getElementById("placeholder");
+const jump = document.getElementById("jump");
+
+reels.forEach((reel, index) => {
+
+    const option = document.createElement("option");
+
+    option.value = index;
+    option.textContent = reel.title;
+
+    jump.appendChild(option);
+
+});
+
+function getEmbedURL(link) {
+
+    try {
+
+        const url = new URL(link);
+
+        if (!["instagram.com", "www.instagram.com"]
+            .includes(url.hostname)) {
+            return null;
+        }
+
+        if (url.protocol !== "https:") {
+            return null;
+        }
+
+        const match = url.pathname.match(
+            /^\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)(?:\/|$)/
+        );
+
+        if (!match) {
+            return null;
+        }
+
+        return "https://www.instagram.com/reel/"
+            + match[1] + "/embed/";
+
+    } catch {
+        return null;
+    }
+
+}
+
+function showVideo() {
+
+    const reel = reels[current];
+
+    document.getElementById("counter").textContent =
+        "Video " + (current + 1) + " of " + reels.length;
+
+    document.getElementById("videoTitle").textContent =
+        reel.title;
+
+    document.getElementById("progress").style.width =
+        ((current + 1) / reels.length * 100) + "%";
+
+    jump.value = current;
+
+    document.getElementById("prev").disabled =
+        current === 0;
+
+    document.getElementById("next").disabled =
+        current === reels.length - 1;
+
+    const embedURL = getEmbedURL(reel.url);
+
+    const externalLink = document.getElementById("externalLink");
+    externalLink.hidden = !embedURL;
+    if (embedURL) externalLink.href = reel.url;
+    else externalLink.removeAttribute("href");
+    frame.src = "about:blank";
+
+    if (embedURL) {
+
+        placeholder.hidden = true;
+        frame.hidden = false;
+        frame.src = embedURL;
+
+    } else {
+
+        frame.hidden = true;
+        placeholder.hidden = false;
+
+    }
+
+}
+
+function changeVideo(direction) {
+
+    const newIndex = current + direction;
+
+    if (newIndex >= 0 && newIndex < reels.length) {
+
+        current = newIndex;
+        showVideo();
+
+    }
+
+}
+
+function jumpToVideo(index) {
+
+    const selected = Number(index);
+
+    if (Number.isInteger(selected) &&
+        selected >= 0 && selected < reels.length) {
+
+        current = selected;
+        showVideo();
+
+    }
+
+}
+
+showVideo();
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
